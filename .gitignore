@@ -1,0 +1,9 @@
+# Local data and secrets
+.env
+.env.*
+!.env.example
+supabase/functions/.env
+data/
+vault.json
+node_modules/
+.DS_Store
