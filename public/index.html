@@ -69,6 +69,7 @@ const SUPABASE_ANON_JWT='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYm
 let TOK=null,ME=null,CFG=null,heroT=null;try{TOK=sessionStorage.getItem('medtok')}catch(e){}
 const api=async(p,b)=>{const r=await fetch(API_BASE+p,{method:b?'POST':'GET',headers:{'Content-Type':'application/json','apikey':SUPABASE_PUBLISHABLE_KEY,'Authorization':'Bearer '+SUPABASE_ANON_JWT,'x-token':TOK||''},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok){if(r.status===401&&TOK&&!/login|register/.test(p)){setTok(null);ME=null;navAuth()}throw new Error(j.error||('Ошибка '+r.status))}return j};
 const setTok=t=>{TOK=t;try{t?sessionStorage.setItem('medtok',t):sessionStorage.removeItem('medtok')}catch(e){}};
+try{localStorage.removeItem('medtok')}catch(e){}
 // ---- звук и анимация нажатия ----
 let AC=null,mute=false;try{mute=localStorage.getItem('medmute')==='1'}catch(e){}
 const tone=(f,d=.08,v=.05,t0=0,to)=>{if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to||f*.82,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
